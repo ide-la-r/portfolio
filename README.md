@@ -1,6 +1,6 @@
 # ismaeldelarosa.dev
 
-Portfolio of Ismael de la Rosa Guerrero, a backend-leaning full-stack engineer.
+Portfolio of Ismael de la Rosa Guerrero, a backend-leaning full-stack developer.
 
 A single page told through scrolling, in Spanish (`/`) and English (`/en/`).
 
@@ -19,7 +19,7 @@ desktop and above it on phones.
 | Chapter | Visual | What happens on scroll |
 |---|---|---|
 | Journey | An elevation profile | A dot climbs one stop per step, from 2021 to Mainjobs |
-| Mainjobs | A tender record | It arrives raw, gets cleaned, scored by the AI layer and listed in 2 ms |
+| Mainjobs | A tender record | It arrives raw, gets cleaned, runs under a company AI spend cap and the team dashboard ends at 0.5 s |
 | How I work + side project | A terminal | It types each habit, then shrinks into the phone running Libro de Trayectos |
 
 Each chapter has a scene in `scripts/chapters/` that builds one GSAP timeline lasting
@@ -64,10 +64,11 @@ npm run cv       # print the CV (cv/*.html) to public/cv/*.pdf
 
 ## CV
 
-The CVs offered for download are written in `cv/es.html` and `cv/en.html` and printed to PDF
-with `npm run cv`, which drives a Chromium browser already installed on the machine (Edge on
-Windows by default, or the one `CHROME_PATH` points to). It fails if a CV no longer fits on one
-page.
+The CVs offered for download live in `public/cv/`. The December 2026 files are the official
+one-page PDFs. `cv/es.html` and `cv/en.html` keep the same content and can be printed again with
+`npm run cv`, which drives a Chromium browser already installed on the machine (Edge on Windows
+by default, or the one `CHROME_PATH` points to). That command fails if a CV no longer fits on
+one page, and it overwrites the files in `public/cv/`.
 
 ## Deployment
 

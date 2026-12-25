@@ -66,12 +66,20 @@ const photo = Object.values(photos)[0]?.default;
     }
   </div>
 
-  <div data-hero-stat class="container-page absolute inset-x-0 bottom-6 hidden md:block">
+  <div
+    data-hero-stat
+    class="container-page absolute inset-x-0 bottom-6 hidden md:block"
+    data-hero-from={copy.hero.statFromValue}
+    data-hero-to={copy.hero.statToValue}
+    data-hero-decimals={copy.hero.statDecimals}
+  >
     <div data-hero-fade class="flex items-end justify-between gap-6">
       <div class="flex items-baseline gap-3 font-mono">
-        <span class="text-sm text-off line-through decoration-off/60">340 ms</span>
+        <span class="text-sm text-off line-through decoration-off/60">{copy.hero.statFrom}</span>
         <span class="text-muted">→</span>
-        <span class="text-3xl font-medium text-signal tabular-nums"><span data-hero-ms>2</span> ms</span>
+        <span class="text-3xl font-medium text-signal tabular-nums"
+          ><span data-hero-ms>{copy.hero.statTo}</span> {copy.hero.statUnit}</span
+        >
         <span class="eyebrow ml-2">{copy.hero.statLabel}</span>
       </div>
       <a href="#trayectoria" class="eyebrow transition-colors hover:text-fg">{copy.hero.scroll} ↓</a>
