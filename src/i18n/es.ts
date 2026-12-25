@@ -87,14 +87,13 @@ export const es: Dictionary = {
         short: 'Mainjobs',
         title: 'Desarrollador Full-Stack PHP',
         place: 'Grupo Mainjobs',
-        body: 'Mayo a diciembre de 2026. Ingesta, rendimiento, IA y MCP en TendersBuilder, y dos módulos nuevos del ERP Almirante como único desarrollador.',
+        body: 'Ingesta, rendimiento, IA y MCP en TendersBuilder, y dos módulos nuevos del ERP Almirante como único desarrollador.',
       },
     ],
   },
   work: {
     eyebrow: '2026',
     company: 'Grupo Mainjobs',
-    period: 'Mayo 2026 – Diciembre 2026',
     title: 'Un dato crudo, de la fuente al cliente',
     context:
       'TendersBuilder, SaaS multi-tenant de licitaciones públicas (~2 M) · Laravel 12, Filament, Livewire, MySQL, Redis. Después, dos módulos del ERP Almirante en solitario · Laravel 13, Inertia, React 19, TypeScript.',

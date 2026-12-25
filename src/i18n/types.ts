@@ -70,7 +70,6 @@ export interface Dictionary {
   work: {
     eyebrow: string;
     company: string;
-    period: string;
     title: string;
     context: string;
     /** Ingestion, AI and cost, MCP and Almirante, performance: the four states of the card. */
