@@ -1,9 +1,14 @@
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 
+const formatStat = (value: number, decimals: number, comma: boolean) => {
+  const text = value.toFixed(decimals);
+  return comma ? text.replace('.', ',') : text;
+};
+
 /**
  * The name enters letter by letter; on scroll the hero recedes while the
- * 340 → 2 ms figure stays in front until the last moment.
+ * 25 s → 0.5 s figure stays in front until the last moment.
  */
 export function heroTimeline(): void {
   const hero = document.querySelector<HTMLElement>('[data-hero]');
@@ -14,6 +19,7 @@ export function heroTimeline(): void {
   const photo = hero.querySelector<HTMLElement>('[data-hero-photo]');
   const stat = hero.querySelector<HTMLElement>('[data-hero-stat]');
   const ms = hero.querySelector<HTMLElement>('[data-hero-ms]');
+  const comma = document.documentElement.lang === 'es';
 
   const intro = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
@@ -25,17 +31,20 @@ export function heroTimeline(): void {
   intro.fromTo(fade, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08 }, '-=0.7');
   if (photo) intro.fromTo(photo, { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 1.4 }, 0.2);
 
-  // The counter drops from 340 to 2 on entry: a teaser for the Mainjobs chapter.
-  if (ms) {
-    const counter = { value: 340 };
+  // The counter drops from 25 to 0.5 on entry: a teaser for the Mainjobs chapter.
+  if (ms && stat) {
+    const from = Number(stat.dataset.heroFrom ?? 25);
+    const to = Number(stat.dataset.heroTo ?? 0.5);
+    const decimals = Number(stat.dataset.heroDecimals ?? 1);
+    const counter = { value: from };
     intro.to(
       counter,
       {
-        value: 2,
+        value: to,
         duration: 1.6,
         ease: 'expo.inOut',
         onUpdate: () => {
-          ms.textContent = String(Math.round(counter.value));
+          ms.textContent = formatStat(counter.value, decimals, comma);
         },
       },
       0.6,

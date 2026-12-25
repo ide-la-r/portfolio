@@ -14,8 +14,8 @@ const m = copy.machine;
 // Monograms, not logos: the providers are named, not branded.
 const providers = [
   { key: 'openai', name: 'OpenAI', mark: 'OA', x: 70, statuses: [{ key: 'trying', text: m.trying }, { key: 'skip', text: m.skip }] },
-  { key: 'anthropic', name: 'Anthropic', mark: 'AN', x: 220, statuses: [{ key: 'resolves', text: m.resolves }] },
-  { key: 'gemini', name: 'Gemini', mark: 'GE', x: 370, statuses: [{ key: 'standby', text: m.standby }] },
+  { key: 'anthropic', name: m.capNode, mark: '€', x: 220, statuses: [{ key: 'resolves', text: m.resolves }] },
+  { key: 'gemini', name: m.platformNode, mark: 'TB', x: 370, statuses: [{ key: 'standby', text: m.standby }] },
 ];
 ---
 
@@ -47,7 +47,7 @@ const providers = [
     }
 
     <article class="m-card" data-card>
-      <span class="m-score" data-score>scoring 82/100</span>
+      <span class="m-score" data-score>{m.badge}</span>
       <!-- The same record twice: as the public source sends it, broken on purpose, and
            as it is left after ingestion. Each problem is numbered where it occurs. -->
       <div class="m-layers">
@@ -101,9 +101,15 @@ const providers = [
       }
     </div>
 
-    <div class="m-meter" data-meter>
+    <div
+      class="m-meter"
+      data-meter
+      data-from={copy.latency.fromValue}
+      data-to={copy.latency.toValue}
+      data-decimals={copy.latency.decimals}
+    >
       <p class="eyebrow">{copy.latency.label}</p>
-      <p class="m-ms"><span data-ms>2</span><small>ms</small></p>
+      <p class="m-ms"><span data-ms>{copy.latency.to}</span><small>{copy.latency.unit}</small></p>
       <div class="m-track"><i data-bar></i></div>
     </div>
 
@@ -392,9 +398,9 @@ const providers = [
     letter-spacing: -0.045em;
     font-variant-numeric: tabular-nums;
   }
-  /* Final state for a page without scripts: the bar already at 2 of 340 */
+  /* Final state for a page without scripts: the bar already at 0.5 of 25 */
   .m-meter [data-bar] {
-    transform: scaleX(0.006);
+    transform: scaleX(0.02);
   }
   .m-ms small {
     margin-left: 8px;
