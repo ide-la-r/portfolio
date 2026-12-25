@@ -62,8 +62,11 @@ const last = stops[stops.length - 1];
       </p>
       <p class="eyebrow pb-1 text-right">
         {copy.climb}
-        <span class="mt-1 block font-sans text-2xl font-medium tracking-tight text-fg normal-case tabular-nums">
-          <span data-route-alt>{last.altitude}</span> m
+        <span class="route-alt mt-1 block font-sans text-2xl font-medium tracking-tight text-fg normal-case tabular-nums">
+          <span class="route-alt-slot">
+            <span class="route-alt-sizer" aria-hidden="true">0000</span>
+            <span data-route-alt>{last.altitude}</span>
+          </span> m
         </span>
       </p>
     </div>
@@ -135,6 +138,20 @@ const last = stops[stops.length - 1];
 </Scrolly>
 
 <style>
+  /* The readout counts through 1 to 4 digits. The hidden 0000 keeps the slot,
+     the year and the chart at the width of the longest altitude. */
+  .route-alt-slot {
+    display: inline-grid;
+    justify-items: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .route-alt-slot > * {
+    grid-area: 1 / 1;
+  }
+  .route-alt-sizer {
+    visibility: hidden;
+  }
+
   .route-chart {
     aspect-ratio: 4 / 3;
     margin-bottom: 2.25rem;
