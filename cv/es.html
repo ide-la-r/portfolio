@@ -8,7 +8,7 @@
   <body>
     <header>
       <h1>Ismael de la Rosa Guerrero</h1>
-      <p class="role">Desarrollador Full-Stack — PHP · Laravel · Python</p>
+      <p class="role">Desarrollador Full-Stack — PHP · Laravel · React · Python</p>
       <p class="contact">
         <a href="https://ismaeldelarosa.dev"><b>Portfolio: ismaeldelarosa.dev</b></a> ·
         <a href="mailto:ismaeldelarosaguerrero@gmail.com">ismaeldelarosaguerrero@gmail.com</a> · +34 644 969 333
@@ -25,10 +25,10 @@
       <p>
         Desarrollador full-stack con orientación a backend y experiencia en producción sobre SaaS multi-tenant en
         Laravel: pipelines de ingesta de datos, trabajos en cola, integraciones REST y funcionalidades apoyadas en
-        modelos de lenguaje. Soy responsable de las capas de ingesta y de IA de una plataforma de licitaciones
-        públicas, donde el trabajo se mide en disponibilidad, latencia y coste de API por petición. Trabajo a diario
-        con agentes de programación (Claude Code, Codex) y trato lo que producen como cualquier otra
-        <i>pull request</i>: con tests y revisión.
+        modelos de lenguaje. En Mainjobs llevé la ingesta de una plataforma de licitaciones públicas y construí en
+        solitario dos productos nuevos con React y TypeScript; los tres, con servidor MCP. Trabajo a diario con agentes
+        de programación (Claude Code, Codex) y trato lo que producen como cualquier otra <i>pull request</i>: con tests
+        y revisión.
       </p>
     </section>
 
@@ -38,34 +38,54 @@
       <div class="entry">
         <p class="line">
           <span class="title"><b>Desarrollador Full-Stack PHP</b> — Mainjobs</span>
-          <span class="when">Mayo 2026 - Actualidad</span>
+          <span class="when">Mayo 2026 - Diciembre 2026</span>
         </p>
-        <p class="sub">SaaS multi-tenant de seguimiento de licitaciones públicas · Laravel 12, Filament, MySQL, colas con Redis, Forge</p>
+        <p class="sub">
+          TendersBuilder · SaaS multi-tenant de licitaciones públicas (~2 M de licitaciones) · Laravel 12, Filament,
+          Livewire, MySQL, Redis, Forge
+        </p>
         <ul>
           <li>
-            Responsable de la capa de ingesta que alimenta todo el producto: seis fuentes de contratación pública,
-            autonómicas y europeas, con descarga de adjuntos tras captchas y proxies rotatorios. Corregí fallos de
-            interpretación de plazos y de localización que mantenían <b>miles de licitaciones invisibles</b> en las
-            búsquedas de los clientes.
+            Responsable de la capa de ingesta que alimenta todo el producto: nueve fuentes estatales, autonómicas y
+            europeas, con descarga de adjuntos tras captchas y proxies rotatorios. Corregí fallos de plazos, paginación y
+            localización que mantenían <b>miles de licitaciones invisibles</b> y monté una auditoría diaria de cobertura
+            contra el registro oficial de contratos.
           </li>
           <li>
-            Reduje la consulta principal del listado de licitaciones de <b>340 ms a 2 ms</b> reestructurando el orden y
-            la paginación: es la pantalla más usada del producto.
+            Reescribí las consultas más lentas midiendo en producción: el panel de equipo pasó de <b>25 s a 0,5 s</b> y el
+            tablero económico de 30 s a menos de 1 s (de unas 12.700 consultas por visita a 50), y la búsqueda por
+            expediente de 500 ms a 1 ms con una columna generada.
           </li>
           <li>
-            Diseñé la capa de IA: un registro versionado que resuelve proveedor y modelo por servicio entre OpenAI,
-            Anthropic y Gemini, con reserva automática si un proveedor no tiene credenciales, coste por modelo y avisos
-            por umbral. Sustituyó a una configuración donde una variable de entorno ausente ejecutaba en silencio el
-            modelo más caro del catálogo, a unas 10 veces el coste y sin dejar ningún error.
+            IA con control de coste: clave propia de OpenAI por empresa, con tope de gasto obligatorio y sin caer nunca a
+            la clave de la plataforma, y un generador de memorias con fuentes de conocimiento por empresa, cupos por plan
+            y generación en cola.
           </li>
           <li>
-            Entregué un generador de memorias con IA integrado en la ficha de la licitación: fuentes de conocimiento por
-            empresa, cupos según el plan contratado y generación en cola, para que un trabajo largo no bloquee nunca una
-            petición.
+            Construí el servidor MCP del producto con OAuth 2 (Passport) y 50 herramientas, con las mismas reglas de
+            permisos que la web.
           </li>
           <li>
-            Publico módulos grandes tras banderas de funcionalidad para poder desplegar por partes, y me ocupo de la
-            capa ingrata: corrupción de codificación en PDF extraídos, casos límite de paginación y de zonas horarias.
+            Implanté las copias cifradas de base de datos y ficheros con simulacro de restauración mensual automático;
+            corregí fugas de datos entre empresas, SSRF y XSS, y monté una auditoría de seguridad semanal y un guardián
+            de CI que bloquea el código que no arranca.
+          </li>
+        </ul>
+        <p class="sub">
+          Almirante (ERP modular) · dos módulos nuevos como único desarrollador · Laravel 13, Inertia, React 19,
+          TypeScript, Tailwind, MCP
+        </p>
+        <ul>
+          <li>
+            <b>Webs y Tiendas:</b> llevé un motor de tiendas inicial a un creador de webs y e-commerce con editor por
+            bloques, generación con IA (investigación de mercado, textos, imágenes), PayPal, suscripciones Stripe,
+            VERI*FACTU (XML validado contra los XSD de la AEAT), envíos, TPV y reservas. Servidor MCP de 190+
+            herramientas y un agente en el panel que las usa con aprobación humana.
+          </li>
+          <li>
+            <b>Redes sociales:</b> gestor multi-red desde cero con conectores OAuth a las APIs de Meta, LinkedIn,
+            YouTube, TikTok y Google, publicación programada con aprobación, bandeja unificada, KPI e IA con tope diario;
+            todo operable por MCP (78 herramientas).
           </li>
         </ul>
       </div>
@@ -98,8 +118,7 @@
           <span class="when">Abril 2025 - Junio 2025</span>
         </p>
         <p class="sub">
-          Desarrollo de la plataforma web de la empresa en PHP, JavaScript, HTML y CSS, en un equipo de dos personas —
-          <a href="https://github.com/Sergio8spider/webpatrimar">github.com/Sergio8spider/webpatrimar</a>
+          Desarrollo de la plataforma web de la empresa en PHP, JavaScript, HTML y CSS, en un equipo de dos personas.
         </p>
       </div>
     </section>
@@ -114,17 +133,17 @@
         <ul>
           <li>
             Calcula lo que cuesta de verdad cada trayecto —incluido el efecto del desnivel y el techo de bajada que la
-            batería de un híbrido puede absorber de verdad— y lo reparte entre los ocupantes con
+            batería de un híbrido puede absorber— y lo reparte entre los ocupantes con
             <b>contabilidad por partida doble</b>: cada viaje es un asiento cuyas líneas suman cero, garantizado por un
-            <i>trigger</i> diferido de PostgreSQL para que ningún script pueda descuadrar el libro. Todo el dinero en
-            enteros de céntimos.
+            <i>trigger</i> diferido de PostgreSQL para que ningún script pueda descuadrar el libro. Dinero en céntimos
+            enteros.
           </li>
           <li>
             Distancia y desnivel reales desde OpenRouteService, con degradación por escalones al agotarse una cuota
             gratuita; precios oficiales del Ministerio y tarifa eléctrica; cada trayecto congelado en un
-            <i>snapshot</i> de coste inmutable. Instalable como aplicación (PWA), también en iOS. Dockerizado en Render
-            con Postgres en Neon y tareas programadas en GitHub Actions, con <b>coste de funcionamiento de 0 €</b>.
-            Código: <a href="https://github.com/ide-la-r/Trayectos">github.com/ide-la-r/Trayectos</a>.
+            <i>snapshot</i> de coste inmutable. PWA instalable, también en iOS. Dockerizado en Render con Postgres en
+            Neon y tareas en GitHub Actions, con <b>coste mensual de 0 €</b>. Código:
+            <a href="https://github.com/ide-la-r/Trayectos">github.com/ide-la-r/Trayectos</a>.
           </li>
         </ul>
       </div>
@@ -132,13 +151,22 @@
 
     <section class="skills">
       <h2>Competencias técnicas</h2>
-      <p><b>Lenguajes:</b> PHP 8, JavaScript, Python, SQL, C, Java</p>
-      <p><b>Backend:</b> Laravel, Filament, APIs REST, colas y tareas programadas, MySQL, PostgreSQL, Redis, PHPUnit/Pest</p>
-      <p><b>Frontend:</b> Blade, Livewire, Tailwind CSS, HTML, Sass · <b>Aprendiendo:</b> Rust, Pandas</p>
-      <p><b>Plataforma:</b> Git, Linux, Bash, Docker, Laravel Forge, Render, Cloudflare/DNS, GitHub Actions, WordPress</p>
+      <p><b>Lenguajes:</b> PHP 8, TypeScript, JavaScript, Python, SQL · <b>Aprendiendo:</b> Pandas, C, Java</p>
       <p>
-        <b>Ingeniería de IA:</b> APIs de OpenAI / Anthropic / Gemini, diseño de prompts y control de coste, agentes de
-        programación en el día a día
+        <b>Backend:</b> Laravel, Filament, APIs REST, OAuth 2, colas y tareas programadas, MySQL, PostgreSQL, Redis,
+        PHPUnit/Pest, PHPStan
+      </p>
+      <p>
+        <b>Frontend:</b> React, Inertia.js, Livewire, Blade, Tailwind CSS, HTML, Sass ·
+        <b>Pagos y facturación:</b> Stripe, PayPal, VERI*FACTU
+      </p>
+      <p>
+        <b>Plataforma:</b> Git, Linux, Bash, Docker, Laravel Forge, Render, Cloudflare/DNS, GitHub Actions, copias con
+        restic, WordPress
+      </p>
+      <p>
+        <b>Ingeniería de IA:</b> APIs de OpenAI / Anthropic / Gemini, servidores MCP, prompts y control de coste,
+        agentes de programación a diario
       </p>
     </section>
 

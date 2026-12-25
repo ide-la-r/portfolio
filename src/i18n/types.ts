@@ -47,6 +47,13 @@ export interface Dictionary {
     role: string;
     summary: string;
     location: string;
+    /** Display strings for the production measurement shown under the hero. */
+    statFrom: string;
+    statTo: string;
+    statUnit: string;
+    statFromValue: number;
+    statToValue: number;
+    statDecimals: number;
     statLabel: string;
     scroll: string;
     photoAlt: string;
@@ -66,9 +73,17 @@ export interface Dictionary {
     period: string;
     title: string;
     context: string;
-    /** Ingestion, AI layer, product, performance: the four states of the card. */
+    /** Ingestion, AI and cost, MCP and Almirante, performance: the four states of the card. */
     steps: Tuple<{ label: string; title: string; body: string }, 4>;
-    latency: { label: string };
+    latency: {
+      label: string;
+      from: string;
+      to: string;
+      fromValue: number;
+      toValue: number;
+      decimals: number;
+      unit: string;
+    };
     /** The sample record that travels through ingestion, already clean. */
     card: { label: string; value: string }[];
     machine: {
@@ -77,6 +92,9 @@ export interface Dictionary {
       cleanLabel: string;
       /** What is wrong with the raw record, in the order it appears in it. */
       rawNotes: Tuple<string, 3>;
+      badge: string;
+      capNode: string;
+      platformNode: string;
       trying: string;
       skip: string;
       resolves: string;

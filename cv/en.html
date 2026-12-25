@@ -8,7 +8,7 @@
   <body>
     <header>
       <h1>Ismael de la Rosa Guerrero</h1>
-      <p class="role">Backend / Full-Stack Engineer — PHP · Laravel · Python</p>
+      <p class="role">Backend / Full-Stack Engineer — PHP · Laravel · React · Python</p>
       <p class="contact">
         <a href="https://ismaeldelarosa.dev"><b>Portfolio: ismaeldelarosa.dev</b></a> ·
         <a href="mailto:ismaeldelarosaguerrero@gmail.com">ismaeldelarosaguerrero@gmail.com</a> · +34 644 969 333
@@ -23,11 +23,11 @@
     <section>
       <h2>Summary</h2>
       <p>
-        Backend-leaning full-stack engineer with production experience in multi-tenant Laravel SaaS: ingestion
-        pipelines, queued jobs, REST integrations and LLM-backed features. I own the ingestion and AI layers of a
-        public-procurement platform, where my work is measured in uptime, query latency and API cost per request. I work
-        daily with coding agents (Claude Code, Codex) and treat their output the way I treat any pull request: tested,
-        reviewed and reverted when it is wrong.
+        Backend-leaning full-stack engineer with production experience in multi-tenant Laravel SaaS: ingestion pipelines,
+        queued jobs, REST integrations and LLM-backed features. At Mainjobs I owned the ingestion layer of a
+        public-procurement platform and built two new products single-handedly in React and TypeScript, all three with an
+        MCP server for AI agents. I work daily with coding agents (Claude Code, Codex) and treat their output the way I
+        treat any pull request: tested, reviewed and reverted when it is wrong.
       </p>
     </section>
 
@@ -37,32 +37,53 @@
       <div class="entry">
         <p class="line">
           <span class="title"><b>Full-Stack PHP Engineer</b> — Mainjobs</span>
-          <span class="when">May 2026 - Present</span>
+          <span class="when">May 2026 - December 2026</span>
         </p>
-        <p class="sub">Multi-tenant SaaS for Spanish public-sector tender tracking · Laravel 12, Filament, MySQL, Redis queues, Forge</p>
+        <p class="sub">
+          TendersBuilder · multi-tenant SaaS for Spanish public tenders (~2M tenders) · Laravel 12, Filament, Livewire,
+          MySQL, Redis, Forge
+        </p>
         <ul>
           <li>
-            Own the ingestion layer that feeds the whole product: six regional and EU procurement sources, including
-            attachment download behind captchas and rotating proxies. Fixed region- and deadline-parsing defects that
-            were silently hiding <b>thousands of tenders</b> from customers' search results.
+            Owned the ingestion layer that feeds the whole product: nine national, regional and EU procurement sources,
+            including attachment download behind captchas and rotating proxies. Fixed deadline, pagination and location
+            defects that were silently hiding <b>thousands of tenders</b>, and built a daily coverage audit against the
+            official contract registry.
           </li>
           <li>
-            Cut the main tender listing query from <b>340 ms to 2 ms</b> by restructuring the ordering and pagination
-            path — the most-used screen in the product.
+            Rewrote the slowest queries against production measurements: the team dashboard went from
+            <b>25 s to 0.5 s</b> and the costing board from 30 s to under 1 s (from about 12,700 queries per visit to
+            50), and file-number search from 500 ms to 1 ms with a generated column.
           </li>
           <li>
-            Designed the AI layer: a versioned registry that resolves provider and model per service across OpenAI,
-            Anthropic and Gemini, with fallback when a provider has no credentials, per-model cost tracking and threshold
-            alerts. It replaced a setup where one missing environment variable had silently run the catalogue's most
-            expensive model at roughly 10x the cost, with no error anywhere.
+            AI with cost control: per-tenant bring-your-own OpenAI key with a mandatory spend cap that never falls back
+            to the platform key, and an LLM proposal generator with per-company knowledge sources, plan-based quotas and
+            queued generation.
           </li>
           <li>
-            Shipped an LLM proposal generator inside the tender detail view: per-company knowledge sources, plan-based
-            quotas and queued generation, so a long job never blocks a request.
+            Built the product's MCP server with OAuth 2 (Passport) and 50 tools that enforce the same permission rules as
+            the web UI.
           </li>
           <li>
-            Ship large modules behind feature flags to release in parts, and work the unglamorous layer: encoding
-            corruption in extracted PDFs, pagination and timezone edge cases.
+            Set up encrypted database and file backups with an automated monthly restore drill; fixed cross-tenant data
+            leaks, SSRF and XSS, and added a weekly security audit and a CI guard that blocks code that does not boot.
+          </li>
+        </ul>
+        <p class="sub">
+          Almirante (modular ERP) · two new modules as sole developer · Laravel 13, Inertia, React 19, TypeScript,
+          Tailwind, MCP
+        </p>
+        <ul>
+          <li>
+            <b>Websites &amp; Stores:</b> took an initial store engine to a full website and e-commerce builder with a
+            block editor, AI generation (market research, copy, images), PayPal, Stripe subscriptions, Spanish
+            e-invoicing (VERI*FACTU, XML validated against the tax agency's XSDs), shipping, POS and bookings. MCP
+            server with 190+ tools and an in-panel agent that uses them with human approval.
+          </li>
+          <li>
+            <b>Social media:</b> multi-network manager built from scratch, with OAuth connectors to the Meta, LinkedIn,
+            YouTube, TikTok and Google APIs, scheduled publishing with an approval workflow, a unified inbox, KPIs and AI
+            with a daily cap; fully operable over MCP (78 tools).
           </li>
         </ul>
       </div>
@@ -94,10 +115,7 @@
           <span class="title"><b>Web Developer</b> — Patrimar Inversiones (Internship)</span>
           <span class="when">April 2025 - June 2025</span>
         </p>
-        <p class="sub">
-          Built the company web platform in PHP, JavaScript, HTML and CSS in a two-person team —
-          <a href="https://github.com/Sergio8spider/webpatrimar">github.com/Sergio8spider/webpatrimar</a>
-        </p>
+        <p class="sub">Built the company web platform in PHP, JavaScript, HTML and CSS in a two-person team.</p>
       </div>
     </section>
 
@@ -116,10 +134,10 @@
             PostgreSQL trigger so no script can unbalance the ledger. Money in integer cents throughout.
           </li>
           <li>
-            Live distance and elevation from OpenRouteService, degrading in steps to a straight-line and altitude estimate
-            when a free quota runs out; official ministry fuel prices and grid electricity rates for EVs; each trip frozen
-            in an immutable cost snapshot. Installable PWA, iOS included. Dockerised on Render with Postgres on Neon and
-            scheduled tasks on GitHub Actions, <b>running at zero cost</b>. Source:
+            Live distance and elevation from OpenRouteService, degrading in steps to a straight-line estimate when a free
+            quota runs out; official fuel prices and grid electricity rates; each trip frozen in an immutable cost
+            snapshot. Installable PWA, iOS included. Dockerised on Render with Postgres on Neon and scheduled tasks on
+            GitHub Actions, <b>running at zero cost</b>. Source:
             <a href="https://github.com/ide-la-r/Trayectos">github.com/ide-la-r/Trayectos</a>.
           </li>
         </ul>
@@ -128,22 +146,32 @@
 
     <section class="skills">
       <h2>Technical skills</h2>
-      <p><b>Languages:</b> PHP 8, JavaScript, Python, SQL, C, Java</p>
-      <p><b>Backend:</b> Laravel, Filament, REST APIs, queues &amp; scheduled jobs, MySQL, PostgreSQL, Redis, PHPUnit/Pest</p>
-      <p><b>Frontend:</b> Blade, Livewire, Tailwind CSS, HTML, Sass · <b>Learning:</b> Rust, Pandas</p>
-      <p><b>Platform:</b> Git, Linux, Bash, Docker, Laravel Forge, Render, Cloudflare/DNS, GitHub Actions, WordPress</p>
-      <p><b>AI engineering:</b> OpenAI / Anthropic / Gemini APIs, prompt and cost engineering, coding agents in daily workflow</p>
+      <p><b>Languages:</b> PHP 8, TypeScript, JavaScript, Python, SQL · <b>Learning:</b> Pandas, C, Java</p>
+      <p>
+        <b>Backend:</b> Laravel, Filament, REST APIs, OAuth 2, queues &amp; scheduled jobs, MySQL, PostgreSQL, Redis,
+        PHPUnit/Pest, PHPStan
+      </p>
+      <p>
+        <b>Frontend:</b> React, Inertia.js, Livewire, Blade, Tailwind CSS, HTML, Sass ·
+        <b>Payments &amp; invoicing:</b> Stripe, PayPal, VERI*FACTU
+      </p>
+      <p>
+        <b>Platform:</b> Git, Linux, Bash, Docker, Laravel Forge, Render, Cloudflare/DNS, GitHub Actions, restic
+        backups, WordPress
+      </p>
+      <p>
+        <b>AI engineering:</b> OpenAI / Anthropic / Gemini APIs, MCP servers, prompt and cost engineering, coding agents
+        in daily workflow
+      </p>
     </section>
 
     <section>
       <h2>Education</h2>
       <div class="study">
         <p class="line">
-          <span><b>Higher Technician Diploma in Web Development — MEDAC Nova, Málaga</b></span>
+          <span><b>Higher Technician Diploma in Web Development — MEDAC Nova, Málaga</b>
+            <span class="muted">· EQF Level 5 (Spanish Grado Superior)</span></span>
           <span class="when">2023 - 2025</span>
-        </p>
-        <p class="muted">
-          EQF Level 5, two years post-secondary (Spanish <i>Grado Superior</i> in Web Application Development).
         </p>
       </div>
       <div class="study">
